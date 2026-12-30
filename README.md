@@ -10,8 +10,9 @@ npm run build && npm start
 
 ## Publish a new version of the app
 
-Replace `public/download/Lead-Extractor-Setup.exe` and deploy. The size and checksum on the page are read from the
-file during the build. GitHub refuses files over 100 MB and shows a warning above 50 MB.
+Copy `Lead-Extractor-Setup.exe` and `version.json` from the app's `dist` folder into `public/download`, then deploy. Always
+replace both: installed apps read `version.json` to tell people about the new version. The size and checksum on the page
+are read from the installer during the build. GitHub refuses files over 100 MB and shows a warning above 50 MB.
 
 ## Where things are
 

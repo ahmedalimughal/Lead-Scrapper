@@ -74,7 +74,7 @@ const QUESTIONS: [string, React.ReactNode][] = [
   [
     'How do I update or remove it?',
     <>
-      To update, close the app and run the newer installer. To remove it, use Installed apps in Windows Settings. Your leads are kept both times, in{' '}
+      The app checks this site for new versions and tells you when there is one. To update, close the app and run the new installer. To remove it, use Installed apps in Windows Settings. Your leads are kept both times, in{' '}
       <code>%LOCALAPPDATA%\Lead Extractor</code>. Delete that folder if you want them gone.
     </>,
   ],
@@ -113,7 +113,7 @@ export default function Page() {
               Type a kind of business and a city. Lead Extractor builds the list: phone numbers, websites and public emails, ready to call from or export
               to Excel.
             </p>
-            <DownloadButton href={installer.href} size={installer.size} />
+            <DownloadButton href={installer.href} size={installer.size} version={installer.version} />
           </div>
         </main>
         <div className="wrap hero-shot">
@@ -183,7 +183,7 @@ export default function Page() {
               </p>
             </li>
           </ol>
-          <DownloadButton href={installer.href} size={installer.size} />
+          <DownloadButton href={installer.href} size={installer.size} version={installer.version} />
         </div>
       </section>
 
@@ -227,7 +227,7 @@ export default function Page() {
       <section className="last">
         <div className="wrap">
           <h2>Start with one city</h2>
-          <DownloadButton href={installer.href} size={installer.size} />
+          <DownloadButton href={installer.href} size={installer.size} version={installer.version} />
           <p className="checksum">
             SHA-256 checksum of the installer
             <code>{installer.sha256}</code>

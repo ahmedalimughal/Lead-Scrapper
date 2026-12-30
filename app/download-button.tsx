@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from 'react'
 
 const never = () => () => {}
 
-export function DownloadButton({ href, size }: { href: string; size: string }) {
+export function DownloadButton({ href, size, version }: { href: string; size: string; version: string }) {
   const [started, setStarted] = useState(false)
   const windows = useSyncExternalStore(never, () => /Windows/.test(navigator.userAgent), () => true)
   return (
@@ -18,7 +18,7 @@ export function DownloadButton({ href, size }: { href: string; size: string }) {
             Download started. <a href="#install">See how to open it</a>
           </>
         ) : windows ? (
-          `${size}, for 64-bit Windows 10 and 11`
+          `Version ${version}, ${size}, for 64-bit Windows 10 and 11`
         ) : (
           `This is a Windows app. Open this page on a Windows PC to install it (${size}).`
         )}
